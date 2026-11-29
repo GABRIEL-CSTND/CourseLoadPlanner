@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* "short:" = screens at least 640px wide but at most 800px tall, like a classroom
+   projector. It tightens spacing so all four subjects and the Total Units line fit. */
+@custom-variant short (@media (min-width: 40rem) and (max-height: 50rem));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Certificate of Registration look: security-paper green, form ink and rules,
+   and one rubber-stamp red that is only used for the ENROLLED stamp. */
+@theme {
+  --color-paper: #e7f0e8;
+  --color-field: #f7faf7;
+  --color-ink: #1c2321;
+  --color-soft: #4b5a55;
+  --color-rule: #2f5d50;
+  --color-stamp: #c8102e;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow", "Archivo", system-ui, sans-serif;
+
+  /* The rubber stamp drops onto the card, presses down, and lifts away (600ms). */
+  --animate-stamp-press: stamp-press 600ms both;
+  /* The ENROLLED mark appears the moment the rubber stamp touches the card. */
+  --animate-stamp-ink: stamp-ink 600ms both;
+
+  @keyframes stamp-press {
+    0% {
+      opacity: 0;
+      translate: 0 -4.5rem;
+      /* speeds up as it falls */
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    12% {
+      opacity: 1;
+    }
+    /* touches the card */
+    35% {
+      translate: 0 0;
+      scale: 1;
+    }
+    /* presses down: the stamp squashes a little against the card */
+    45% {
+      scale: 1.02 0.94;
+    }
+    62% {
+      translate: 0 0;
+      scale: 1;
+      /* lifts off, slowing down as it rises and fades */
+      animation-timing-function: ease-out;
+    }
+    72% {
+      opacity: 1;
+    }
+    92%,
+    100% {
+      opacity: 0;
+      translate: 0 -4.5rem;
+    }
+  }
+
+  @keyframes stamp-ink {
+    0%,
+    35% {
+      opacity: 0;
+    }
+    36%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Dropping a course: an eraser scrubs back and forth across the mark (600ms)... */
+  --animate-eraser-scrub: eraser-scrub 600ms both;
+  /* ...and the mark is wiped away behind it, from left to right. */
+  --animate-stamp-erase: stamp-erase 600ms both;
+  /* With reduced motion there is no eraser: the mark just fades out. */
+  --animate-stamp-fade: stamp-fade 200ms ease-out both;
+
+  /* The eraser moves forward, back a little, forward again: three scrubs.
+     left is a percentage of the mark's width, so 100% is the mark's right end. */
+  @keyframes eraser-scrub {
+    0% {
+      opacity: 0;
+      left: -8%;
+    }
+    8% {
+      opacity: 1;
+      left: 0%;
+    }
+    22% {
+      left: 32%;
+    }
+    30% {
+      left: 20%;
+    }
+    44% {
+      left: 58%;
+    }
+    52% {
+      left: 46%;
+    }
+    66% {
+      left: 84%;
+    }
+    74% {
+      left: 72%;
+    }
+    88% {
+      opacity: 1;
+      left: 100%;
+    }
+    100% {
+      opacity: 0;
+      left: 104%;
+    }
+  }
+
+  /* Uses the same percentages as eraser-scrub, so the wiped edge follows the eraser
+     forward and holds still while it moves back. */
+  @keyframes stamp-erase {
+    0%,
+    8% {
+      clip-path: inset(0 0 0 0);
+    }
+    22%,
+    30% {
+      clip-path: inset(0 0 0 32%);
+    }
+    44%,
+    52% {
+      clip-path: inset(0 0 0 58%);
+    }
+    66%,
+    74% {
+      clip-path: inset(0 0 0 84%);
+    }
+    88%,
+    100% {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
+  @keyframes stamp-fade {
+    to {
+      opacity: 0;
+    }
   }
 }
 
+/* Security paper: a faint crosshatch like the anti-forgery print on school forms. */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(45deg, rgb(47 93 80 / 0.06) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(-45deg, rgb(47 93 80 / 0.06) 0 1px, transparent 1px 8px);
+}
+
+::selection {
+  background: var(--color-rule);
+  color: #fff;
+}
+
+html {
+  scrollbar-color: var(--color-rule) var(--color-paper);
 }

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T05:13:50.434Z",
+  "title": "Design System: Course Load Planner",
+  "extensions": {
+    "colorMeta": {
+      "rule": {
+        "role": "primary",
+        "displayName": "Registrar Green",
+        "canonical": "#2f5d50",
+        "tonalRamp": [
+          "#000f0a",
+          "#022d23",
+          "#1d4c3f",
+          "#3e6c5e",
+          "#5f8e7f",
+          "#81b1a2",
+          "#a5d6c6",
+          "#d8f7ec"
+        ]
+      },
+      "stamp": {
+        "role": "secondary",
+        "displayName": "Rubber-Stamp Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#1f0002",
+          "#4c000a",
+          "#800018",
+          "#b70026",
+          "#e43845",
+          "#ff7172",
+          "#ffb2ae",
+          "#ffe8e7"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "canonical": "#e7f0e8",
+        "tonalRamp": [
+          "#090c09",
+          "#212722",
+          "#3d443e",
+          "#5c645d",
+          "#7d857e",
+          "#9fa7a0",
+          "#c3ccc4",
+          "#ebf0eb"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Blank Field",
+        "canonical": "#f7faf7",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Form Ink",
+        "canonical": "#1c2321",
+        "tonalRamp": [
+          "#090c0b",
+          "#202725",
+          "#3c4442",
+          "#5b6361",
+          "#7c8482",
+          "#9ea7a5",
+          "#c2ccc9",
+          "#eaf0ee"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4b5a55",
+        "tonalRamp": [
+          "#070d0b",
+          "#1c2824",
+          "#374641",
+          "#566560",
+          "#778681",
+          "#99a9a4",
+          "#bdcec8",
+          "#e6f1ee"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Reverse White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Course Load Planner title in the header's left cell, once per page. 36px on phones, 64px from 640px, 48px on short screens."
+      },
+      "numeral-total": {
+        "displayName": "Total Numeral",
+        "purpose": "The enrolled-units total in the Total Units foot, with tabular numerals. 48px on phones, 72px from 640px, 60px on short screens."
+      },
+      "numeral-code": {
+        "displayName": "Code Numeral",
+        "purpose": "Each subject's code and unit count, with tabular numerals. 36px on phones, 52px from 640px, 36px on short screens."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "The ENROLLED stamp, uppercase. 18px on phones, 30px from 640px, including short screens."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The TOTAL UNITS heading, uppercase. 20px on phones, 24px from 640px. The 1st Semester line uses the same face and sizes without tracking."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subject names in each field. 20px on phones, 24px from 640px."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels. 18px on phones, 20px from 640px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The sentence under TOTAL UNITS that lists the enrolled subjects, in Faded Ink. 14px on phones, 18px from 640px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The SUBJECT CODE and UNITS captions, uppercase, in Faded Ink. 14px at every size."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "stamp-press",
+        "value": "stamp-press 600ms both",
+        "purpose": "The rubber stamp on enroll: it falls 72px, speeding up, and touches the card at 35% (210ms), squashes to scale(1.02, 0.94) from its bottom edge at 45%, recovers by 62%, then lifts back up with ease-out and fades out by 92%. It runs only when reduced motion is not requested; otherwise the rubber stamp never shows."
+      },
+      {
+        "name": "stamp-ink",
+        "value": "stamp-ink 600ms both",
+        "purpose": "The ENROLLED mark: hidden until the rubber stamp touches down at 35% (210ms), then fully visible. With reduced motion the mark simply appears."
+      },
+      {
+        "name": "eraser-scrub",
+        "value": "eraser-scrub 600ms both",
+        "purpose": "The eraser on drop: it fades in at the mark's left end and scrubs left to right in three strokes, each going forward and then back a little. Its left position (a percentage of the mark's width) goes -8%, 0%, 32%, 20%, 58%, 46%, 84%, 72%, 100%, then 104% while it fades out. Hidden when reduced motion is requested."
+      },
+      {
+        "name": "stamp-erase",
+        "value": "stamp-erase 600ms both",
+        "purpose": "The ENROLLED mark on drop: a clip-path inset from the left wipes it away behind the eraser, using the same keyframe percentages so the wiped edge follows the eraser forward and holds while it moves back. The stamp is removed when this animation ends."
+      },
+      {
+        "name": "stamp-fade",
+        "value": "stamp-fade 200ms ease-out both",
+        "purpose": "The reduced-motion drop: the mark fades out with no eraser, then the stamp is removed."
+      },
+      {
+        "name": "color-change",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color transition on button fills (hover) and on tick boxes filling with ink."
+      },
+      {
+        "name": "press",
+        "value": "translate: 0 1px",
+        "purpose": "Buttons move down 1px while pressed, with no transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "short",
+        "value": "(min-width: 640px) and (max-height: 800px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Enroll Now: Form Ink fill, white label and a square 2px ink border; the fill turns Registrar Green on hover.",
+      "html": "<button type='button' class='ds-btn-primary'>Enroll Now</button>",
+      "css": ".ds-btn-primary { display: block; width: 100%; min-height: 56px; padding: 8px 16px; border: 2px solid var(--color-ink, #1c2321); border-radius: 0; font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 700; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-ink, #1c2321); color: var(--color-white, #ffffff); } @media (hover: hover) { .ds-btn-primary:hover { background: var(--color-rule, #2f5d50); } } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-rule, #2f5d50); outline-offset: 3px; } .ds-btn-primary:active { translate: 0 1px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Enrolled (Click to Drop): Blank Field fill with an ink label and border, shown once a subject is enrolled.",
+      "html": "<button type='button' class='ds-btn-outline'>Enrolled (Click to Drop)</button>",
+      "css": ".ds-btn-outline { display: block; width: 100%; min-height: 56px; padding: 8px 16px; border: 2px solid var(--color-ink, #1c2321); border-radius: 0; font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 700; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-field, #f7faf7); color: var(--color-ink, #1c2321); } @media (hover: hover) { .ds-btn-outline:hover { background: var(--color-paper, #e7f0e8); } } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-rule, #2f5d50); outline-offset: 3px; } .ds-btn-outline:active { translate: 0 1px; }"
+    },
+    {
+      "name": "Subject Field",
+      "kind": "card",
+      "refersTo": "subject-field",
+      "description": "A ruled form field for one subject: caption strip, code and units, subject name, and the Enroll Now button.",
+      "html": "<article class='ds-field'><div class='ds-field-caption'><span>SUBJECT CODE</span><span>UNITS</span></div><div class='ds-field-values'><span>CPE363</span><span>3</span></div><div class='ds-field-name'><h2 class='ds-field-title'>Software Design</h2></div><button type='button' class='ds-field-btn'>Enroll Now</button></article>",
+      "css": ".ds-field { display: flex; flex-direction: column; border: 2px solid var(--color-rule, #2f5d50); border-radius: 0; background: var(--color-field, #f7faf7); color: var(--color-ink, #1c2321); font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); } .ds-field-caption { display: flex; justify-content: space-between; padding: 8px 20px; border-bottom: 1px solid var(--color-rule, #2f5d50); color: var(--color-soft, #4b5a55); font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 0.875rem; line-height: 1.429; font-weight: 600; letter-spacing: 0.1em; } .ds-field-values { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 20px 0; font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 3.25rem; line-height: 1.111; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-field-name { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 74px; padding: 8px 20px 16px; } .ds-field-title { margin: 0; font-size: 1.5rem; line-height: 1.333; font-weight: 500; } .ds-field-btn { margin: auto 20px 20px; min-height: 56px; padding: 8px 16px; border: 2px solid var(--color-ink, #1c2321); border-radius: 0; font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 700; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-ink, #1c2321); color: var(--color-white, #ffffff); } @media (hover: hover) { .ds-field-btn:hover { background: var(--color-rule, #2f5d50); } } .ds-field-btn:focus-visible { outline: 3px solid var(--color-rule, #2f5d50); outline-offset: 3px; } .ds-field-btn:active { translate: 0 1px; }"
+    },
+    {
+      "name": "Enrolled Subject Field",
+      "kind": "card",
+      "refersTo": "subject-field",
+      "description": "The same field once enrolled: an ink frame, the red ENROLLED stamp, and the outline drop button.",
+      "html": "<article class='ds-enrolled'><div class='ds-enrolled-caption'><span>SUBJECT CODE</span><span>UNITS</span></div><div class='ds-enrolled-values'><span>CPEPE361</span><span>3</span></div><div class='ds-enrolled-name'><h2 class='ds-enrolled-title'>Software Dev 1</h2><span class='ds-enrolled-stamp' aria-hidden='true'>ENROLLED</span></div><button type='button' class='ds-enrolled-btn'>Enrolled (Click to Drop)</button></article>",
+      "css": ".ds-enrolled { display: flex; flex-direction: column; border: 2px solid var(--color-ink, #1c2321); border-radius: 0; background: var(--color-field, #f7faf7); color: var(--color-ink, #1c2321); font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); } .ds-enrolled-caption { display: flex; justify-content: space-between; padding: 8px 20px; border-bottom: 1px solid var(--color-rule, #2f5d50); color: var(--color-soft, #4b5a55); font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 0.875rem; line-height: 1.429; font-weight: 600; letter-spacing: 0.1em; } .ds-enrolled-values { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 20px 0; font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 3.25rem; line-height: 1.111; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-enrolled-name { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 74px; padding: 8px 20px 16px; } .ds-enrolled-title { margin: 0; font-size: 1.5rem; line-height: 1.333; font-weight: 500; } .ds-enrolled-stamp { display: inline-block; rotate: -6deg; padding: 2px 12px; border: 5px double var(--color-stamp, #c8102e); border-radius: 0; color: var(--color-stamp, #c8102e); font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 1.875rem; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; } .ds-enrolled-btn { margin: auto 20px 20px; min-height: 56px; padding: 8px 16px; border: 2px solid var(--color-ink, #1c2321); border-radius: 0; font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 700; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--color-field, #f7faf7); color: var(--color-ink, #1c2321); } @media (hover: hover) { .ds-enrolled-btn:hover { background: var(--color-paper, #e7f0e8); } } .ds-enrolled-btn:focus-visible { outline: 3px solid var(--color-rule, #2f5d50); outline-offset: 3px; } .ds-enrolled-btn:active { translate: 0 1px; }"
+    },
+    {
+      "name": "ENROLLED Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "The signature mark: red letters in a 5px double border, turned -6 degrees, pressed onto the field by an ink rubber stamp that drops, presses and lifts away in 600ms, and scrubbed away by an eraser in 600ms when the subject is dropped.",
+      "html": "<span class='ds-stamp' aria-hidden='true'><span class='ds-stamp-mark'>ENROLLED</span><span class='ds-stamp-tool'><span class='ds-stamp-handle'><span class='ds-stamp-grip'></span><span class='ds-stamp-neck'></span></span><span class='ds-stamp-block'></span></span></span>",
+      "css": ".ds-stamp { position: relative; display: inline-block; rotate: -6deg; } .ds-stamp-mark { display: block; padding: 2px 12px; border: 5px double var(--color-stamp, #c8102e); border-radius: 0; color: var(--color-stamp, #c8102e); font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 1.875rem; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; } .ds-stamp-tool { position: absolute; inset: 0; transform-origin: bottom; opacity: 0; pointer-events: none; } .ds-stamp-handle { position: absolute; bottom: 100%; left: 50%; width: 40%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; } .ds-stamp-grip { display: block; width: 100%; height: 1rem; background: var(--color-ink, #1c2321); } .ds-stamp-neck { display: block; width: 35%; height: 2rem; background: var(--color-ink, #1c2321); } .ds-stamp-block { position: absolute; inset: 0; background: var(--color-ink, #1c2321); border-bottom: 6px solid var(--color-stamp, #c8102e); } @media (prefers-reduced-motion: no-preference) { .ds-stamp-mark { animation: ds-stamp-ink 600ms both; } .ds-stamp-tool { animation: ds-stamp-press 600ms both; } } @keyframes ds-stamp-press { 0% { opacity: 0; translate: 0 -4.5rem; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); } 12% { opacity: 1; } 35% { translate: 0 0; scale: 1; } 45% { scale: 1.02 0.94; } 62% { translate: 0 0; scale: 1; animation-timing-function: ease-out; } 72% { opacity: 1; } 92%, 100% { opacity: 0; translate: 0 -4.5rem; } } @keyframes ds-stamp-ink { 0%, 35% { opacity: 0; } 36%, 100% { opacity: 1; } }"
+    },
+    {
+      "name": "Form Header",
+      "kind": "custom",
+      "refersTo": "form-header",
+      "description": "The framed form header: the title cell and the semester cell, divided by a 2px rule.",
+      "html": "<header class='ds-header'><h1 class='ds-header-title'>Course Load Planner</h1><div class='ds-header-meta'><p class='ds-header-term'>1st Semester</p><p class='ds-header-school'>CIT-U Computer Engineering · Study load</p></div></header>",
+      "css": ".ds-header { display: grid; grid-template-columns: 1fr auto; border: 2px solid var(--color-rule, #2f5d50); border-radius: 0; background: var(--color-field, #f7faf7); color: var(--color-ink, #1c2321); } .ds-header-title { margin: 0; padding: 24px 28px; font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); font-size: 4rem; line-height: 1; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; } .ds-header-meta { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 28px; border-left: 2px solid var(--color-rule, #2f5d50); font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); } .ds-header-term { margin: 0; font-size: 1.5rem; line-height: 1.333; font-weight: 700; } .ds-header-school { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 400; color: var(--color-soft, #4b5a55); }"
+    },
+    {
+      "name": "Total Units Foot",
+      "kind": "custom",
+      "refersTo": "total-units-foot",
+      "description": "The sticky foot of the form: TOTAL UNITS, the enrolled list, the total and the unit tally under a 6px double rule.",
+      "html": "<footer class='ds-foot'><div class='ds-foot-row' aria-live='polite'><div class='ds-foot-text'><h2 class='ds-foot-heading'>TOTAL UNITS</h2><p class='ds-foot-list'>2 of 4 subjects: CPEPE361, CPE463</p></div><p class='ds-foot-total'><span class='ds-foot-number'>7</span><span class='ds-foot-of'>of 12</span></p></div><div class='ds-foot-tally' aria-hidden='true'><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box ds-foot-tally-box-filled'></span><span class='ds-foot-tally-box'></span><span class='ds-foot-tally-box'></span><span class='ds-foot-tally-box'></span><span class='ds-foot-tally-box'></span><span class='ds-foot-tally-box'></span></div></footer>",
+      "css": ".ds-foot { padding: 20px 0; border-top: 6px double var(--color-rule, #2f5d50); background: var(--color-paper, #e7f0e8); color: var(--color-ink, #1c2321); font-family: var(--font-sans, 'Archivo', system-ui, sans-serif); } .ds-foot-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; } .ds-foot-text { min-width: 0; } .ds-foot-heading { margin: 0; font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-size: 1.5rem; line-height: 1.333; font-weight: 700; letter-spacing: 0.08em; } .ds-foot-list { margin: 4px 0 0; font-size: 1.125rem; line-height: 1.556; color: var(--color-soft, #4b5a55); } .ds-foot-total { display: flex; flex-shrink: 0; align-items: baseline; gap: 8px; margin: 0; font-family: var(--font-narrow, 'Archivo Narrow', 'Archivo', system-ui, sans-serif); font-weight: 700; font-variant-numeric: tabular-nums; } .ds-foot-number { font-size: 4.5rem; line-height: 1; } .ds-foot-of { font-size: 1.5rem; line-height: 1.333; color: var(--color-soft, #4b5a55); } .ds-foot-tally { display: flex; gap: 4px; } .ds-foot-tally-box { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--color-rule, #2f5d50); border-radius: 0; background: var(--color-field, #f7faf7); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-foot-tally-box-filled { background: var(--color-ink, #1c2321); } .ds-foot-tally { margin-top: 8px; }"
+    },
+    {
+      "name": "Unit Tally",
+      "kind": "custom",
+      "refersTo": "tick-box",
+      "description": "One square tick box per unit on offer, filled with Form Ink from the left as units are enrolled.",
+      "html": "<div class='ds-tally' aria-hidden='true'><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box ds-tally-box-filled'></span><span class='ds-tally-box'></span><span class='ds-tally-box'></span><span class='ds-tally-box'></span><span class='ds-tally-box'></span><span class='ds-tally-box'></span></div>",
+      "css": ".ds-tally { display: flex; gap: 4px; } .ds-tally-box { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--color-rule, #2f5d50); border-radius: 0; background: var(--color-field, #f7faf7); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tally-box-filled { background: var(--color-ink, #1c2321); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Registrar's Study-Load Form",
+    "overview": "The planner looks like the study-load form a registrar hands a student at enrollment. The page is pale green security paper with a faint crosshatch. The title and semester sit in a framed header, each subject sits in its own ruled field, and the Total Units line closes the form at the bottom of the screen. Clicking Enroll Now brings a rubber stamp down that marks the subject ENROLLED in red and fills tick boxes in the total, so the whole story reads from the back of a classroom without explanation.\n\nEverything is flat and printed: square corners, 2px green frames, a 1px rule under each caption strip, double lines for the form's two official marks, and no shadows. Hierarchy comes from size and weight in one type family in two widths (Archivo for words, Archivo Narrow for captions and figures) and from a single color moment, the red stamp. Sizes are set for a classroom projector: large codes and totals, buttons at least 44px tall, and a compact mode for short screens so the whole form fits one 1280x720 frame.\n\nThe system rejects the usual planner look of floating white cards over a progress bar. It borrows the look of a registration form but stays a student planner: no university logo and nothing that makes it look like an official university document.",
+    "keyCharacteristics": [
+      "Pale green security paper with a faint diagonal crosshatch is the only texture.",
+      "2px green frames, 1px caption rules and square corners on every box.",
+      "Green marks what the form prints; ink marks what the student fills in.",
+      "One red, used only by the ENROLLED stamp: a rubber stamp drops onto the field, presses, and lifts away, leaving the mark. Dropping the subject scrubs the mark away with an eraser.",
+      "Archivo Narrow with tabular numerals for captions, codes and totals; Archivo for words.",
+      "A sticky Total Units foot that counts units in square tick boxes."
+    ],
+    "rules": [
+      {
+        "name": "The One Stamp Rule",
+        "body": "Rubber-Stamp Red appears only on the ENROLLED stamp: the mark's letters and double border, and the rubber face of the stamp that presses it. Nothing else is red: not buttons, not the total, not the tick boxes, not hover or focus states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed-and-Filled Rule",
+        "body": "Registrar Green is what the form prints: frames, rules, empty tick boxes and the focus ring. Form Ink is what the student fills in: the values, the Enroll Now button, the frame of an enrolled field, and filled tick boxes. Enrolling moves a mark from green to ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Narrow Figures Rule",
+        "body": "Archivo Narrow sets every caption and every figure that stands alone: subject codes, unit counts, the total and the semester line. Codes, unit counts and the total also use tabular numerals, so they line up like a printed column. Words stay in Archivo: the title, subject names, the summary sentence and button labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caption Rule",
+        "body": "Uppercase with open tracking (0.08em to 0.12em) is kept for field captions, the TOTAL UNITS heading and the stamp. A caption names the value in its own ruled strip; it never sits above a heading as a label for it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reserved Stamp Space Rule",
+        "body": "The row that holds the subject name keeps a minimum height (66px on phones, 74px from 640px), so stamping a field never resizes it or moves its button.",
+        "section": "layout"
+      },
+      {
+        "name": "The Projector Fit Rule",
+        "body": "On screens at least 640px wide and at most 800px tall, spacing, the title, the codes and the total compact so all four fields and the Total Units foot fit a 1280x720 projector. The stamp never compacts.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing casts a shadow. When something needs separating, it gets a frame, a rule, or the step from Security Paper to Blank Field.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Every corner is square (0px): frames, buttons, tick boxes and the stamp.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Double Line Rule",
+        "body": "A double line marks the form's two official marks: the 6px green rule over the Total Units foot and the 5px red border of the stamp. Nothing else uses one.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tick Box Rule",
+        "body": "Units are counted in square tick boxes, one per unit on offer, filled from the left in Form Ink. They stay separate fixed squares, never a stretched progress bar.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep the page ground Security Paper (#e7f0e8) with its two crosshatch layers (1px Registrar Green lines at 6% opacity, every 8px, at 45° and -45°), and set every framed box on Blank Field (#f7faf7).",
+      "Do frame boxes with 2px Registrar Green lines and square corners, and close each caption strip with a 1px green rule.",
+      "Do move a mark from green to ink when the student acts: an enrolled field's frame turns Form Ink (#1c2321), and tick boxes fill with Form Ink.",
+      "Do set codes, unit counts and the total in Archivo Narrow Bold with tabular numerals.",
+      "Do keep every button at least 44px tall (48px on phones, 56px from 640px, 44px on short screens) with the 3px Registrar Green focus outline offset 3px.",
+      "Do run the stamp animation only when reduced motion is not requested; with reduced motion the ENROLLED mark simply appears and the rubber stamp never shows, and on a drop the mark fades out instead of being erased.",
+      "Do compact spacing, the title, the codes and the total on screens at least 640px wide and at most 800px tall, and keep the stamp at its full 30px there."
+    ],
+    "donts": [
+      "Don't use Rubber-Stamp Red (#c8102e) for anything but the ENROLLED stamp: not buttons, totals, tick boxes, hover states or errors.",
+      "Don't build the planner as floating white cards over a progress bar; subjects are ruled fields, and units are counted in square tick boxes.",
+      "Don't add shadows or rounded corners; separation comes from frames, rules and the step from paper to field.",
+      "Don't place a small uppercase label above a heading; uppercase captions only name the value in their own ruled strip.",
+      "Don't give a box a thick line on one side as an accent; a one-sided line only divides cells inside a frame, closes a caption strip, or rules off the Total Units foot.",
+      "Don't add color gradients or gradient text; the crosshatch's repeating 1px lines are the only gradient in the system.",
+      "Don't tilt anything except the stamp (-6°), and don't use a double line anywhere except the stamp and the Total Units rule.",
+      "Don't add a third font family; Archivo and Archivo Narrow cover every role, and a system display face never stands in for the title.",
+      "Don't add the university's logo or anything that makes the page look like an official university document."
+    ]
+  }
+}
