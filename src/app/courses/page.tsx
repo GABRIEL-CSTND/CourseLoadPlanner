@@ -20,8 +20,8 @@ export default function CoursesPage() {
         <h1 className="px-5 py-4 text-4xl leading-none font-extrabold tracking-tight text-balance sm:px-7 sm:py-6 sm:text-[4rem] short:py-3 short:text-5xl">
           Course Load Planner
         </h1>
-        <div className="flex flex-col justify-center gap-1 border-t-2 border-rule px-5 py-3 font-narrow sm:border-t-0 sm:border-l-2 sm:px-7">
-          <p className="text-xl font-bold sm:text-2xl">1st Semester</p>
+        <div className="flex flex-col justify-center gap-1 border-t-2 border-rule px-5 py-3 font-narrow sm:border-t-0 sm:border-l-2 sm:px-7 short:py-2">
+          <p className="text-xl font-bold sm:text-2xl short:text-xl">1st Semester</p>
           <p className="text-base text-soft">CIT-U Computer Engineering · Study load</p>
         </div>
       </header>

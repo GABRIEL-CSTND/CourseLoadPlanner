@@ -32,8 +32,15 @@ typography:
     fontFamily: "Archivo Narrow, Archivo, system-ui, sans-serif"
     fontSize: "1.875rem"
     fontWeight: 700
-    lineHeight: 1.2
+    lineHeight: 1
     letterSpacing: "0.12em"
+  stamp-date:
+    fontFamily: "Archivo Narrow, Archivo, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.2em"
+    fontFeature: "'tnum'"
   headline:
     fontFamily: "Archivo Narrow, Archivo, system-ui, sans-serif"
     fontSize: "1.5rem"
@@ -108,7 +115,7 @@ components:
     textColor: "{colors.stamp}"
     typography: "{typography.stamp}"
     rounded: "{rounded.none}"
-    padding: "2px 12px"
+    padding: "2px 12px 4px"
   total-units-foot:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -129,7 +136,7 @@ components:
 
 **Creative North Star: "The Registrar's Study-Load Form"**
 
-The planner looks like the study-load form a registrar hands a student at enrollment. The page is pale green security paper with a faint crosshatch. The title and semester sit in a framed header, each subject sits in its own ruled field, and the Total Units line closes the form at the bottom of the screen. Clicking Enroll Now brings a rubber stamp down that marks the subject ENROLLED in red, and fills tick boxes in the total, so the whole story reads from the back of a classroom without explanation.
+The planner looks like the study-load form a registrar hands a student at enrollment. The page is pale green security paper with a faint crosshatch. The title and semester sit in a framed header, each subject sits in its own ruled field, and the Total Units line closes the form at the bottom of the screen. Clicking Enroll Now brings a rubber stamp down that marks the subject ENROLLED in red with the enrollment date, and fills tick boxes in the total, so the whole story reads from the back of a classroom without explanation.
 
 Everything is flat and printed: square corners, 2px green frames, a 1px rule under each caption strip, double lines for the form's two official marks, and no shadows. Hierarchy comes from size and weight in one type family in two widths (Archivo for words, Archivo Narrow for captions and figures) and from a single color moment, the red stamp. Sizes are set for a classroom projector: large codes and totals, buttons at least 44px tall, and a compact mode for short screens so the whole form fits one 1280x720 frame.
 
@@ -139,7 +146,7 @@ The system rejects the usual planner look of floating white cards over a progres
 - Pale green security paper with a faint diagonal crosshatch is the only texture.
 - 2px green frames, 1px caption rules and square corners on every box.
 - Green marks what the form prints; ink marks what the student fills in.
-- One red, used only by the ENROLLED stamp: a rubber stamp drops onto the field, presses, and lifts away, leaving the mark. Dropping the subject scrubs the mark away with an eraser.
+- One red, used only by the ENROLLED stamp: a rubber stamp drops onto the field, presses, and lifts away, leaving the dated mark. Dropping the subject scrubs the mark away with an eraser.
 - Archivo Narrow with tabular numerals for captions, codes and totals; Archivo for words.
 - A sticky Total Units foot that counts units in square tick boxes.
 
@@ -178,7 +185,8 @@ Sizes read phones, then 640px and wider, then short screens (640px or wider but 
 - **Display** (Archivo 800; 36px, 64px, 48px; line-height 1; -0.025em; balanced wrapping): The "Course Load Planner" title in the header's left cell. Once per page.
 - **Total Numeral** (Archivo Narrow 700; 48px, 72px, 60px; line-height 1; tabular numerals): The enrolled-units total in the Total Units foot.
 - **Code Numeral** (Archivo Narrow 700; 36px, 52px, 36px; line-height 1.11; tabular numerals): Each subject's code and unit count.
-- **Stamp** (Archivo Narrow 700; 18px, then 30px from 640px including short screens; 0.12em; uppercase): The ENROLLED stamp.
+- **Stamp** (Archivo Narrow 700; 18px, then 30px from 640px including short screens; line-height 1; 0.12em; uppercase): The word ENROLLED on the stamp.
+- **Stamp Date** (Archivo Narrow 700; 12px, then 16px from 640px; line-height 1; 0.2em; uppercase; tabular numerals): The enrollment date under ENROLLED, for example DEC 03 2026.
 - **Headline** (Archivo Narrow 700; 20px, 24px; 0.08em; uppercase): The TOTAL UNITS heading. The "1st Semester" line in the header uses the same face and sizes with no tracking, and "of 12" uses it at 18px, then 24px, in Faded Ink.
 - **Title** (Archivo 500; 20px, 24px; line-height 1.4, then 1.33): Subject names.
 - **Button** (Archivo 700; 18px, 20px): Button labels.
@@ -197,11 +205,11 @@ The page is one form in a single centered column, at most 1152px wide, with 16px
 - **Header:** on phones the title cell sits above the semester cell, divided by a 2px rule. From 640px the two cells sit side by side, the title cell taking the free width and the semester cell sized to its text, divided by a 2px vertical rule. Between 640px and 1023px the 64px title wraps to two or three balanced lines.
 - **Subject fields:** one column below 1024px and a 2x2 grid from 1024px. The gap between fields is 16px on phones and short screens and 20px from 640px.
 - **Inside a field:** content sits 20px in from the frame. The caption strip has 8px of padding above and below (4px on short screens). The value row has 16px above it (8px on short screens). The name row has 8px above and 16px below. The button sits 20px from the sides and the bottom (16px from the bottom on short screens).
-- **Foot:** sticky at the bottom of the viewport, so the total stays in view while the fields scroll under it. The heading and sentence sit on the left and the total on the right, aligned along the bottom (16px apart on phones, 32px from 640px), with the tally 8px below. Its padding is 16px above and below on phones, 20px from 640px, and 12px on short screens.
-- **Short screens:** a custom `short` variant applies at (min-width: 40rem) and (max-height: 50rem), meaning 640px or wider but 800px or shorter, like a classroom projector. It sets the title to 48px, the codes to 36px, the total to 60px, the tick boxes to 20px and the buttons to 44px, and tightens the paddings and gaps above.
+- **Foot:** sticky at the bottom of the viewport, so the total stays in view while the fields scroll under it. The heading and sentence sit on the left and the total on the right, aligned along the bottom (16px apart on phones, 32px from 640px), with the tally 8px below. Its padding is 16px above and below on phones, 20px from 640px, and 8px on short screens.
+- **Short screens:** a custom `short` variant applies at (min-width: 40rem) and (max-height: 50rem), meaning 640px or wider but 800px or shorter, like a classroom projector. It sets the title to 48px, the codes to 36px, the total to 60px, "1st Semester" to 20px, the tick boxes to 20px and the buttons to 44px, and tightens the paddings and gaps above.
 
 ### Named Rules
-**The Reserved Stamp Space Rule.** The row that holds the subject name keeps a minimum height (66px on phones, 74px from 640px), so stamping a field never resizes it or moves its button.
+**The Reserved Stamp Space Rule.** The row that holds the subject name keeps a minimum height (72px on phones, 88px from 640px) that fits the two-line dated stamp, so stamping a field never resizes it or moves its button.
 
 **The Projector Fit Rule.** On screens at least 640px wide and at most 800px tall, spacing, the title, the codes and the total compact so all four fields and the Total Units foot fit a 1280x720 projector. The stamp never compacts.
 
@@ -247,18 +255,19 @@ Ruled boxes on a printed form, not floating cards.
 - **Border:** 2px solid Registrar Green, which turns Form Ink when the subject is enrolled.
 - **Internal Padding:** 20px at the sides; see Layout for the spacing between rows.
 - **Subject field:** a caption strip (SUBJECT CODE on the left, UNITS on the right, closed by a 1px green rule), then the value row (code and unit count in Code Numeral at opposite ends, sharing a baseline), then the name row (the subject name in Title, with the stamp on the right once enrolled), then the button.
-- **Form header:** the same 2px green frame on Blank Field, split into a title cell (Display) and a semester cell ("1st Semester" over "CIT-U Computer Engineering · Study load"). Both cells are padded 28px at the sides from 640px (20px on phones); the title cell has 24px above and below (16px on phones, 12px on short screens), and the semester cell 12px.
+- **Form header:** the same 2px green frame on Blank Field, split into a title cell (Display) and a semester cell ("1st Semester" over "CIT-U Computer Engineering · Study load"). Both cells are padded 28px at the sides from 640px (20px on phones); the title cell has 24px above and below (16px on phones, 12px on short screens), and the semester cell 12px (8px on short screens).
 
 ### ENROLLED Stamp
 The signature mark: a rubber stamp presses it onto the field on every enroll (`src/components/Stamp.tsx`).
-- **Style:** Rubber-Stamp Red letters in Archivo Narrow Bold, 30px from 640px (18px on phones), 0.12em tracking, uppercase, inside a 5px double Rubber-Stamp Red border with 2px 12px padding and square corners, turned -6°.
+- **Style:** two centered lines of Rubber-Stamp Red in Archivo Narrow Bold, like a registrar's date stamp: ENROLLED in Stamp (30px from 640px, 18px on phones), and 2px below it the enrollment date in Stamp Date (16px from 640px, 12px on phones). Both sit inside a 5px double Rubber-Stamp Red border with 2px 12px 4px padding and square corners, turned -6°. The mark is 64px tall from 640px and 48px on phones.
+- **Date:** CourseCard records `new Date()` when the subject is enrolled (enrolling again records a new date). The stamp formats it with `toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })`, drops the comma and uppercases it, giving "DEC 03 2026".
 - **Rubber stamp:** drawn in Form Ink with square corners and turned -6° with the mark: a block exactly the size of the mark with a 6px Rubber-Stamp Red rubber face along its bottom edge, and a handle centered above it (a grip 40% of the block's width, 12px tall, then 16px from 640px, on a neck 35% of the grip's width, 24px tall, then 32px from 640px).
 - **Placement:** to the right of the subject name; it wraps below the name when the row is too narrow.
 - **Motion:** one 600ms press. The rubber stamp falls 72px, speeding up, and touches the card at 210ms, squashes to scale(1.02, 0.94) from its bottom edge, then lifts back up with ease-out and fades out by 552ms. The mark appears the moment the rubber stamp touches down, so lifting the stamp reveals it. The animation plays only when the viewer has not asked for reduced motion; otherwise the mark simply appears and the rubber stamp never shows.
-- **Eraser:** a Blank Field rubber block with a 2px Form Ink outline and a Form Ink sleeve over its top 45%, square corners, 24% of the mark's width and 170% of its height, standing on the mark's bottom edge and turned -6° with it.
+- **Eraser:** a Blank Field rubber block with a 2px Form Ink outline and a Form Ink sleeve over its top 45%, square corners, 24% of the mark's width and 150% of its height, standing on the mark's bottom edge and turned -6° with it.
 - **Erase motion (on drop):** one 600ms erase. The eraser fades in at the mark's left end and scrubs left to right in three strokes, each going forward and then back a little. Its center stops at 32%, 58%, 84% and then 100% of the mark's width. A clip-path wipes the mark away behind it, following the eraser forward and holding still while the eraser moves back. When the erase ends, the stamp is removed. The button label, the field's frame and the total change immediately; only the mark lingers while it is erased. With reduced motion there is no eraser, and the mark fades out in 200ms instead.
 - **Accessibility:** hidden from screen readers, because the button label already says "Enrolled".
-- **Short screens:** keeps its full 30px.
+- **Short screens:** keeps its full size: 30px for ENROLLED and 16px for the date.
 
 ### Total Units Foot and Unit Tally
 The foot of the form, which adds itself up.

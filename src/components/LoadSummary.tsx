@@ -21,7 +21,7 @@ export default function LoadSummary({ courseCount, totalUnits }: LoadSummaryProp
   const unitBoxes = Array.from({ length: totalUnits }, (_, index) => index < enrolledUnits);
 
   return (
-    <footer className="sticky bottom-0 z-10 mt-5 border-t-[6px] border-double border-rule bg-paper py-4 sm:mt-6 sm:py-5 short:mt-4 short:py-3">
+    <footer className="sticky bottom-0 z-10 mt-5 border-t-[6px] border-double border-rule bg-paper py-4 sm:mt-6 sm:py-5 short:mt-4 short:py-2">
       <div aria-live="polite" className="flex items-end justify-between gap-4 sm:gap-8">
         <div className="min-w-0">
           <h2 className="font-narrow text-xl font-bold tracking-[0.08em] sm:text-2xl">TOTAL UNITS</h2>

@@ -13,6 +13,8 @@ interface CourseCardProps {
 export default function CourseCard({ code, title, units }: CourseCardProps) {
   // Each card has its own state, so every card enrolls and drops independently.
   const [isEnrolled, setIsEnrolled] = useState(false);
+  // When the course was last enrolled; the stamp prints this date.
+  const [enrolledOn, setEnrolledOn] = useState<Date | null>(null);
   // After a drop, the stamp stays on the card until the eraser has rubbed it out.
   const [isErasing, setIsErasing] = useState(false);
   const load = useLoad();
@@ -20,6 +22,8 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
   function handleClick() {
     const nextEnrolled = !isEnrolled;
     setIsEnrolled(nextEnrolled);
+    // Enrolling records today's date for the stamp.
+    if (nextEnrolled) setEnrolledOn(new Date());
     // Dropping starts the erase animation; enrolling again stops it.
     setIsErasing(!nextEnrolled);
     // Personal feature: report the change so the Total Units line can update.
@@ -39,10 +43,14 @@ export default function CourseCard({ code, title, units }: CourseCardProps) {
       </div>
 
       {/* min-h keeps room for the stamp, so the card doesn't grow when it appears */}
-      <div className="flex min-h-[4.125rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pt-2 pb-4 sm:min-h-[4.625rem]">
+      <div className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pt-2 pb-4 sm:min-h-[5.5rem]">
         <h2 className="text-xl font-medium sm:text-2xl">{title}</h2>
-        {(isEnrolled || isErasing) && (
-          <Stamp erasing={isErasing} onErased={() => setIsErasing(false)} />
+        {(isEnrolled || isErasing) && enrolledOn && (
+          <Stamp
+            enrolledOn={enrolledOn}
+            erasing={isErasing}
+            onErased={() => setIsErasing(false)}
+          />
         )}
       </div>
 
